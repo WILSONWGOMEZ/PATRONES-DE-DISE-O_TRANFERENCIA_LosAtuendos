@@ -33,17 +33,17 @@ public class ClienteControllerTest {
     void testCrearCliente() throws Exception {
         ClienteRequest request = new ClienteRequest();
         request.setId("C123");
-        request.setNombre("Juan Pérez");
-        request.setDireccion("Calle 123");
-        request.setTelefono("3214567890");
-        request.setMail("juan@correo.com");
+        request.setNombre("Nombre Cliente");
+        request.setDireccion("Dirección Genérica 123");
+        request.setTelefono("3000000000");
+        request.setMail("cliente@correo.com");
 
         Cliente clienteEsperado = new Cliente();
         clienteEsperado.setId("C123");
-        clienteEsperado.setNombre("Juan Pérez");
-        clienteEsperado.setDireccion("Calle 123");
-        clienteEsperado.setTelefono("3214567890");
-        clienteEsperado.setMail("juan@correo.com");
+        clienteEsperado.setNombre("Nombre Cliente");
+        clienteEsperado.setDireccion("Dirección Genérica 123");
+        clienteEsperado.setTelefono("3000000000");
+        clienteEsperado.setMail("cliente@correo.com");
 
         when(facade.registrarCliente(any())).thenReturn(clienteEsperado);
 
@@ -52,18 +52,19 @@ public class ClienteControllerTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value("C123"))
-                .andExpect(jsonPath("$.nombre").value("Juan Pérez"))
-                .andExpect(jsonPath("$.mail").value("juan@correo.com"));
+                .andExpect(jsonPath("$.nombre").value("Nombre Cliente"))
+                .andExpect(jsonPath("$.mail").value("cliente@correo.com"));
     }
+
     @Test
     void testBuscarCliente() throws Exception {
         // Cliente esperado al buscar por ID
         Cliente clienteEsperado = new Cliente();
         clienteEsperado.setId("C123");
-        clienteEsperado.setNombre("Juan Pérez");
-        clienteEsperado.setDireccion("Calle 123");
-        clienteEsperado.setTelefono("3214567890");
-        clienteEsperado.setMail("juan@correo.com");
+        clienteEsperado.setNombre("Nombre Cliente");
+        clienteEsperado.setDireccion("Dirección Genérica 123");
+        clienteEsperado.setTelefono("3000000000");
+        clienteEsperado.setMail("cliente@correo.com");
 
         // Simular respuesta de la fachada
         when(facade.consultarCliente("C123")).thenReturn(clienteEsperado);
@@ -72,11 +73,10 @@ public class ClienteControllerTest {
         mockMvc.perform(get("/api/clientes/C123"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value("C123"))
-                .andExpect(jsonPath("$.nombre").value("Juan Pérez"))
-                .andExpect(jsonPath("$.direccion").value("Calle 123"))
-                .andExpect(jsonPath("$.telefono").value("3214567890"))
-                .andExpect(jsonPath("$.mail").value("juan@correo.com"));
+                .andExpect(jsonPath("$.nombre").value("Nombre Cliente"))
+                .andExpect(jsonPath("$.direccion").value("Dirección Genérica 123"))
+                .andExpect(jsonPath("$.telefono").value("3000000000"))
+                .andExpect(jsonPath("$.mail").value("cliente@correo.com"));
     }
-
 
 }
